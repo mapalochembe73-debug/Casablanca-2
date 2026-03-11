@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casablanca Gardens – Kitwe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Bebas+Neue&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sand: #d4b896;
+    --deep: #1a1208;
+    --water: #4a9e8e;
+    --cream: #f5ede0;
+    --rust: #8b4513;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26,18,8,0.2) 0%, rgba(26,18,8,0.85) 100%),
+      url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: slowzoom 14s ease-in-out forwards;
+  }
+
+  @keyframes slowzoom { to { transform: scale(1); } }
+
+  .hero-badge {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    border: 1px solid rgba(212,184,150,0.4);
+    padding: 0.5rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sand);
+    opacity: 0;
+    animation: fadein 1s 1.5s forwards;
+  }
+
+  .nav {
+    position: absolute;
+    top: 2rem;
+    left: 2.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sand);
+    opacity: 0;
+    animation: fadein 1s 1.2s forwards;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: rise 1.2s 0.5s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--water);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 15vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+  }
+
+  h1 em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.55em;
+    color: var(--sand);
+    display: block;
+    margin-top: 0.3em;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,237,224,0.6);
+    max-width: 280px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.9rem 2.2rem;
+    background: var(--water);
+    color: var(--deep);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 400;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .hero-cta:hover { background: var(--sand); transform: translateY(-2px); }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 2.5rem;
+    border-top: 1px solid rgba(212,184,150,0.15);
+  }
+
+  .divider span {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sand);
+    white-space: nowrap;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: rgba(212,184,150,0.15); }
+  .stars { color: #f5c842; font-size: 0.85rem; letter-spacing: 0.1em; }
+
+  .about {
+    padding: 5rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--water);
+    margin-bottom: 1.2rem;
+  }
+
+  .about h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--cream);
+  }
+
+  .about p {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: rgba(245,237,224,0.65);
+    margin-top: 1.5rem;
+  }
+
+  .features {
+    padding: 0 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(212,184,150,0.1);
+  }
+
+  .feature-card {
+    background: var(--deep);
+    padding: 2rem 1.5rem;
+    transition: background 0.3s;
+  }
+
+  .feature-card:hover { background: #221a0e; }
+
+  .feature-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+  .feature-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--sand);
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-card p {
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: rgba(245,237,224,0.5);
+  }
+
+  .pool-strip {
+    height: 50vw;
+    max-height: 280px;
+    background: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=1200&q=80') center/cover no-repeat;
+    position: relative;
+  }
+
+  .pool-strip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(26,18,8,0.6), transparent, rgba(26,18,8,0.6));
+  }
+
+  .pool-label {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 2.5rem;
+    z-index: 2;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  .contact {
+    padding: 5rem 2.5rem;
+    text-align: center;
+    background: linear-gradient(to bottom, var(--deep), #0f0b05);
+  }
+
+  .contact h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    letter-spacing: 0.05em;
+    color: var(--cream);
+  }
+
+  .contact p {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: rgba(245,237,224,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  .contact-info {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--sand);
+  }
+
+  .map-btn {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--sand);
+    color: var(--sand);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .map-btn:hover { background: var(--sand); color: var(--deep); }
+
+  footer {
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid rgba(212,184,150,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.25);
+  }
+
+  @keyframes fadein { to { opacity: 1; } }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <nav class="nav">Casablanca Gardens</nav>
+  <div class="hero-badge">Kitwe, Zambia</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Welcome to</p>
+    <h1>Casablanca<em>Gardens</em></h1>
+    <p class="hero-sub">A serene escape in the heart of Kitwe — pools, gardens, and pure relaxation.</p>
+    <a href="#contact" class="hero-cta">Plan Your Visit</a>
+  </div>
+</section>
+
+<div class="divider">
+  <span>Guest Rating</span>
+  <div class="divider-line"></div>
+  <span class="stars">★★★★</span>
+  <span>3.8 · 24 Reviews</span>
+  <div class="divider-line"></div>
+  <span>Open Now</span>
+</div>
+
+<section class="about">
+  <div>
+    <p class="section-label">Our Story</p>
+    <h2>Nature, water & tranquility</h2>
+    <p>Casablanca Gardens is Kitwe's hidden gem — a lush park and leisure destination where families, friends and couples come to unwind. Surrounded by indigenous trees and open skies, our pools and green spaces offer a true retreat from the city.</p>
+    <p>Whether you're swimming, picnicking, or simply soaking in the atmosphere, every visit feels like a mini-holiday.</p>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">🏊</div>
+    <h3>Swimming Pools</h3>
+    <p>Multiple pools for all ages, including a shallow area for children.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🌿</div>
+    <h3>Lush Gardens</h3>
+    <p>Manicured green spaces perfect for picnics and relaxation.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🍽️</div>
+    <h3>Dining</h3>
+    <p>Enjoy refreshments and meals on-site in a relaxed outdoor setting.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">👨‍👩‍👧</div>
+    <h3>Family Friendly</h3>
+    <p>A safe and welcoming space for the whole family to enjoy.</p>
+  </div>
+</section>
+
+<div class="pool-strip">
+  <p class="pool-label">Our Pools · Open Daily</p>
+</div>
+
+<section class="contact" id="contact">
+  <h2>Find Us</h2>
+  <p>Come experience Casablanca Gardens for yourself</p>
+  <div class="contact-info">
+    <div class="contact-item"><span>📍</span><span>56HM+XX6, Kitwe, Zambia</span></div>
+    <div class="contact-item"><span>⏰</span><span>Open Daily · Morning to Evening</span></div>
+    <div class="contact-item"><span>⭐</span><span>3.8 Stars · 24 Reviews on Google</span></div>
+  </div>
+  <a href="https://maps.google.com/?q=Casablanca+Gardens+Kitwe" target="_blank" class="map-btn">Get Directions</a>
+</section>
+
+<footer>
+  <p>© 2025 Casablanca Gardens · Kitwe</p>
+  <p>Zambia</p>
+</footer>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casablanca Gardens – Kitwe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Bebas+Neue&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sand: #d4b896;
+    --deep: #1a1208;
+    --water: #4a9e8e;
+    --cream: #f5ede0;
+    --rust: #8b4513;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26,18,8,0.2) 0%, rgba(26,18,8,0.85) 100%),
+      url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: slowzoom 14s ease-in-out forwards;
+  }
+
+  @keyframes slowzoom { to { transform: scale(1); } }
+
+  .hero-badge {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    border: 1px solid rgba(212,184,150,0.4);
+    padding: 0.5rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sand);
+    opacity: 0;
+    animation: fadein 1s 1.5s forwards;
+  }
+
+  .nav {
+    position: absolute;
+    top: 2rem;
+    left: 2.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sand);
+    opacity: 0;
+    animation: fadein 1s 1.2s forwards;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: rise 1.2s 0.5s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--water);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 15vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+  }
+
+  h1 em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.55em;
+    color: var(--sand);
+    display: block;
+    margin-top: 0.3em;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: rgba(245,237,224,0.6);
+    max-width: 280px;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.9rem 2.2rem;
+    background: var(--water);
+    color: var(--deep);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 400;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .hero-cta:hover { background: var(--sand); transform: translateY(-2px); }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 2.5rem;
+    border-top: 1px solid rgba(212,184,150,0.15);
+  }
+
+  .divider span {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sand);
+    white-space: nowrap;
+  }
+
+  .divider-line { flex: 1; height: 1px; background: rgba(212,184,150,0.15); }
+  .stars { color: #f5c842; font-size: 0.85rem; letter-spacing: 0.1em; }
+
+  .about {
+    padding: 5rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--water);
+    margin-bottom: 1.2rem;
+  }
+
+  .about h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--cream);
+  }
+
+  .about p {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: rgba(245,237,224,0.65);
+    margin-top: 1.5rem;
+  }
+
+  .features {
+    padding: 0 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(212,184,150,0.1);
+  }
+
+  .feature-card {
+    background: var(--deep);
+    padding: 2rem 1.5rem;
+    transition: background 0.3s;
+  }
+
+  .feature-card:hover { background: #221a0e; }
+
+  .feature-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+  .feature-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--sand);
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-card p {
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: rgba(245,237,224,0.5);
+  }
+
+  .pool-strip {
+    height: 50vw;
+    max-height: 280px;
+    background: url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=1200&q=80') center/cover no-repeat;
+    position: relative;
+  }
+
+  .pool-strip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(26,18,8,0.6), transparent, rgba(26,18,8,0.6));
+  }
+
+  .pool-label {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 2.5rem;
+    z-index: 2;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  .contact {
+    padding: 5rem 2.5rem;
+    text-align: center;
+    background: linear-gradient(to bottom, var(--deep), #0f0b05);
+  }
+
+  .contact h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    letter-spacing: 0.05em;
+    color: var(--cream);
+  }
+
+  .contact p {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: rgba(245,237,224,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  .contact-info {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--sand);
+  }
+
+  .map-btn {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--sand);
+    color: var(--sand);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .map-btn:hover { background: var(--sand); color: var(--deep); }
+
+  footer {
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid rgba(212,184,150,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.25);
+  }
+
+  @keyframes fadein { to { opacity: 1; } }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <nav class="nav">Casablanca Gardens</nav>
+  <div class="hero-badge">Kitwe, Zambia</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Welcome to</p>
+    <h1>Casablanca<em>Gardens</em></h1>
+    <p class="hero-sub">A serene escape in the heart of Kitwe — pools, gardens, and pure relaxation.</p>
+    <a href="#contact" class="hero-cta">Plan Your Visit</a>
+  </div>
+</section>
+
+<div class="divider">
+  <span>Guest Rating</span>
+  <div class="divider-line"></div>
+  <span class="stars">★★★★</span>
+  <span>3.8 · 24 Reviews</span>
+  <div class="divider-line"></div>
+  <span>Open Now</span>
+</div>
+
+<section class="about">
+  <div>
+    <p class="section-label">Our Story</p>
+    <h2>Nature, water & tranquility</h2>
+    <p>Casablanca Gardens is Kitwe's hidden gem — a lush park and leisure destination where families, friends and couples come to unwind. Surrounded by indigenous trees and open skies, our pools and green spaces offer a true retreat from the city.</p>
+    <p>Whether you're swimming, picnicking, or simply soaking in the atmosphere, every visit feels like a mini-holiday.</p>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">🏊</div>
+    <h3>Swimming Pools</h3>
+    <p>Multiple pools for all ages, including a shallow area for children.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🌿</div>
+    <h3>Lush Gardens</h3>
+    <p>Manicured green spaces perfect for picnics and relaxation.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🍽️</div>
+    <h3>Dining</h3>
+    <p>Enjoy refreshments and meals on-site in a relaxed outdoor setting.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">👨‍👩‍👧</div>
+    <h3>Family Friendly</h3>
+    <p>A safe and welcoming space for the whole family to enjoy.</p>
+  </div>
+</section>
+
+<div class="pool-strip">
+  <p class="pool-label">Our Pools · Open Daily</p>
+</div>
+
+<section class="contact" id="contact">
+  <h2>Find Us</h2>
+  <p>Come experience Casablanca Gardens for yourself</p>
+  <div class="contact-info">
+    <div class="contact-item"><span>📍</span><span>56HM+XX6, Kitwe, Zambia</span></div>
+    <div class="contact-item"><span>⏰</span><span>Open Daily · Morning to Evening</span></div>
+    <div class="contact-item"><span>⭐</span><span>3.8 Stars · 24 Reviews on Google</span></div>
+  </div>
+  <a href="https://maps.google.com/?q=Casablanca+Gardens+Kitwe" target="_blank" class="map-btn">Get Directions</a>
+</section>
+
+<footer>
+  <p>© 2025 Casablanca Gardens · Kitwe</p>
+  <p>Zambia</p>
+</footer>
+
+</body>
+</html>
